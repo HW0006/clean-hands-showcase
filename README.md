@@ -3,7 +3,7 @@
 **Measuring hand hygiene on a hospital ward without watching anyone. Supervise machines, not humans.**
 **不監看任何人，也能衡量病房的手部衛生。監督機器，不是監督人。**
 
-Han Yu (Heidi) Wang · 2026-12-14 · MIT License · Part 3 of the series *Imagination Gap → Shapes, Not Faces → Clean Hands, No Cameras*
+Han Yu (Heidi) Wang · 2026-12-14 · MIT License · Part 3 of the series *[Imagination Gap](https://github.com/HW0006/imagination-gap-showcase) → [Shapes, Not Faces](https://github.com/HW0006/shapes-not-faces-showcase) → Clean Hands, No Cameras*
 
 This is the public summary. The code is kept in a private repository. 這裡是公開摘要，程式碼存放於私人儲存庫。
 
