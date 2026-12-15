@@ -43,6 +43,22 @@ Cameras or badges that check whether each nurse washed her hands feel like surve
 ![Accuracy and privacy by reporting level](media/fig_levels.png)
 ![Days to detect a real change](media/fig_detect.png)
 
+### What is new here, and what is not
+- **Not new:** counting room entries and gel pumps and showing their ratio. Patents describe it (US 7,770,782 and US 8,196,810), commercial systems exist, and many link each event to a staff badge. A 2015 ICU trial found unit-wide electronic feedback can increase hand hygiene activity ([doi:10.1093/ofid/ofv121](https://doi.org/10.1093/ofid/ofv121)).
+- **New here:** a privacy and fairness layer on top, enforced in code and tested in simulation: the rule of 5, records that cannot hold a name, a sink counter, machine checks so a broken counter is never read as staff failure, and a charter in which nurses hold the keys.
+
+### Machines get tested, not people
+| Fault | Without a check | Check | Result |
+|---|---|---|---|
+| Gel counters break in 2 of 10 rooms | Ward rate falls 10.5 points: staff look worse for no reason | Device self-check (each room vs its own usual ratio) | Flagged in 100% of trials within a median of 2 days; corrected change -0.1 points; 0 false flags |
+| Door counters drift from missing 4% to 20% | Ward rate looks about 11 points better than it is | Door walk test (50 passes per door each month) | A drifted door fails 96% of the time; a healthy door falsely fails 1.5% |
+| Same drift | | Monthly anonymous audit (yes/no only) | Caught only 30% (60 moments) to 72% (200 moments): audits are weak at finding device faults |
+
+Lesson: test machines with machine checks, and keep a small anonymous audit for what counters cannot see.
+
+### Next: real people
+[FEEDBACK_KIT.md](FEEDBACK_KIT.md) is a bilingual 20-minute interview guide for 3 nurses and 1 patient advocate.
+
 ### Limits
 - Simulation only. All behaviour numbers (60% average compliance, visitors, double pumps, sink use, counter errors) are assumptions, not hospital data.
 - Each room entry is treated as one hand hygiene moment; real guidelines define several moments that counters cannot see.
@@ -51,7 +67,7 @@ Cameras or badges that check whether each nurse washed her hands feel like surve
 - No design makes everyone happy: a team number can still be misused, so the ward charter's policy rules matter as much as the code.
 
 ### Credits
-Builds on my projects Imagination Gap and Shapes, Not Faces. The rule of 5 follows the general idea of small-cell suppression used in public statistics. Built with help from Claude (Anthropic).
+Builds on my projects Imagination Gap and Shapes, Not Faces, and on prior work cited above (patents US 7,770,782 and US 8,196,810; the 2015 unit-wide feedback trial). The rule of 5 follows the general idea of small-cell suppression used in public statistics. Built with help from Claude (Anthropic).
 
 ---
 
@@ -79,6 +95,22 @@ Builds on my projects Imagination Gap and Shapes, Not Faces. The rule of 5 follo
 - **公平性修正：**有 40% 洗手在洗手台進行的病房，只算乾洗手時低估 19.9 點，加上洗手台計數器後只低 3.3 點。
 - 夜班有自己的每週數字，背後的不同人數中位數是 9.5 人。
 
+### 什麼是新的，什麼不是
+- **不是新的：**計算進房次數和乾洗手按壓次數、顯示兩者比例。專利已經描述過（US 7,770,782 和 US 8,196,810），也有商業系統，而且很多系統會把每次事件連到員工識別證。2015 年一項加護病房試驗發現，單位層級的電子回饋可以增加洗手次數（[doi:10.1093/ofid/ofv121](https://doi.org/10.1093/ofid/ofv121)）。
+- **這個專案新增的：**在上面加了一層隱私與公平的保護，寫進程式並在模擬中測試：5 人規則、放不進名字的紀錄、洗手台計數器、讓壞掉的計數器絕不會被誤當成員工失職的機器檢查，以及由護理師掌握主導權的公約。
+
+### 測試的是機器，不是人
+| 故障 | 沒有檢查時 | 檢查方式 | 結果 |
+|---|---|---|---|
+| 10 間病房中有 2 間的乾洗手計數器壞掉 | 病房比例下降 10.5 點：員工無故看起來變差 | 裝置自我檢查（每間病房和自己平常的比例比較） | 100% 的試驗都抓到，中位數 2 天內；修正後只變動 -0.1 點；0 次誤報 |
+| 門口計數器漏算從 4% 變成 20% | 病房比例看起來比實際好約 11 點 | 走門測試（每月每扇門走 50 次） | 偏掉的門 96% 會被抓到；正常的門有 1.5% 會誤判 |
+| 同樣的偏移 | | 每月匿名抽查（只記是或否） | 只抓到 30%（60 次觀察）到 72%（200 次）：抽查不擅長找出機器故障 |
+
+結論：用機器檢查來測試機器，再保留少量匿名抽查，看計數器看不到的部分。
+
+### 下一步：真人回饋
+[FEEDBACK_KIT.md](FEEDBACK_KIT.md) 是給 3 位護理師和 1 位病人權益代表的中英文 20 分鐘訪談指南。
+
 ### 限制
 - 純模擬。所有行為數字（平均 60% 遵從率、訪客、按兩次、用洗手台、計數器誤差）都是假設值，不是醫院資料。
 - 每次進房都當成一個手部衛生時機；實際的指引有好幾個時機，計數器看不到。
@@ -87,4 +119,4 @@ Builds on my projects Imagination Gap and Shapes, Not Faces. The rule of 5 follo
 - 沒有任何設計能讓所有人都滿意：團隊數字仍可能被濫用，所以病房公約裡的規定和程式碼一樣重要。
 
 ### 致謝
-延續我的專案「想像落差」和「只看形狀，不看臉」。5 人規則參考公共統計中「隱藏小樣本」的一般做法。由 Claude（Anthropic）協助製作。
+延續我的專案「想像落差」和「只看形狀，不看臉」，以及上面引用的既有研究（專利 US 7,770,782 和 US 8,196,810；2015 年單位層級回饋試驗）。5 人規則參考公共統計中「隱藏小樣本」的一般做法。由 Claude（Anthropic）協助製作。
